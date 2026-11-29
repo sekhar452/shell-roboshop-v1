@@ -15,12 +15,12 @@ do
         --image-id=$ami_id \
         --instance-type=$instance_type \
         --security-groups "roboshop-common" "roboshop-$instance" \
-        --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=Roboshop-Shell}]"
+        --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=Roboshop-Shell}]" \
         --query 'Instances[0].InstanceId' \
         --output text
         )
 
-        echo "Instance Id: $instance_id"
+    echo "Instance Id: $instance_id"
 
 done
 
