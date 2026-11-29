@@ -9,7 +9,7 @@ for instance in $@
 
 do
 
-    echo "Creating Instance: ${instance}"
+    echo "Creating Instance: $instance"
 
 done
 
