@@ -56,6 +56,7 @@ do
         }]
     }'
 
+    echo "Updated Route53 record for $instance"
 done
 
 
