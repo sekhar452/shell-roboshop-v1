@@ -45,7 +45,7 @@ timestamp(){
 
 echo "$(timestamp) [INFO] ==== Script started Exection ============" | tee -a $logs_file
 
-cp rabbitmq.o /etc/yum.repos.d/rabbitmq.repo
+cp rabbitmq.repo /etc/yum.repos.d/rabbitmq.repo
 validate $? "Adding RabbitMq Repo"
 
 dnf install erlang rabbitmq-server -y &>> logs_file
