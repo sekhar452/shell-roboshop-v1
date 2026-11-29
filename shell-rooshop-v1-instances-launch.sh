@@ -20,7 +20,7 @@ do
         --output text
         )
 
-    echo "Instance Id: $instance_id"
+        echo "Instance Id: $instance_id"
 
 done
 
