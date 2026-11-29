@@ -46,8 +46,8 @@ validate $? "Adding mongo repo"
 dnf install mongodb-org -y &>> logs_file
 validate $? "Install Mongodb"
 
-systemctl enable mongod
-systemctl start mongod
+systemctl enable mongod  &>> logs_file
+systemctl start mongod  &>> logs_file
 validate $? "Enable and start MongoDB"
 
 
