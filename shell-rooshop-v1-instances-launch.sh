@@ -18,7 +18,7 @@ do
         --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=Roboshop-Shell}]" \
         --query 'Instances[0].InstanceId' \
         --output text
-        )
+    )
 
     echo "Instance Id: $instance_id"
 
