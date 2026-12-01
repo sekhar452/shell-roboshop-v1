@@ -57,11 +57,13 @@ validate $? "Starting and Enabling RabbitMq Server"
 
 
 rabbitmqctl list_users | grep -qw roboshop
-validate $? "checking the user is already present or not if not it will create other wise it will ignore"
 
-
-rabbitmqctl add_user roboshop roboshop123 &>> logs_file
-validate $? "Creating RabbitMq user for Roboshop"
+if [ $? -ne 0 ]; then
+    rabbitmqctl add_user roboshop roboshop123 &>> $logs_file
+    validate $? "Creating RabbitMQ user for roboshop"
+else
+    echo -e "$(timestamp) [INFO] RabbitMQ user roboshop already exists..${Y}SKIPPING${N}" | tee -a $logs_file
+fi
 
 
 
