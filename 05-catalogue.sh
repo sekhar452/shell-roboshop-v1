@@ -50,12 +50,15 @@ dnf module enable nodejs:24 -y & >> $logs_file
 dnf install nodejs -y & >> $logs_file
 validate $? "Installing the node js version 24"
 
-useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop & >> $logs_file
-validate $? "Creating application directory for Catalogue"
 
+id roboshop & >> $logs_file
 
-
-
+if [ $? -ne 0 ]; then
+    useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop & >> $logs_file
+    validate $? "Creating application directory for Catalogue"
+else
+    echo -e "System user roboshop is already exit "{Y}SKIPPING{N}"
+fi
 
 
 echo "$(timestamp) [INFO] Script completed in $SECONDS seconds"
